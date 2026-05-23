@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>点击鼻子 - 小女孩变大象</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #1a1a2e;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            height: 100vh; overflow: hidden;
+            font-family: sans-serif;
+            user-select: none; -webkit-user-select: none;
+        }
+        #container {
+            position: relative; width: 90vw; max-width: 400px;
+            height: 60vh; max-height: 500px; border-radius: 16px; overflow: hidden;
+            margin-bottom: 20px;
+        }
+        #container img {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%; object-fit: cover;
+            transition: opacity 0.4s ease;
+        }
+        #img-elephant {
+            opacity: 0;
+        }
+        /* 鼻子点击区域 */
+        #nose-hitbox {
+            position: absolute;
+            /* 鼻子大概在图片上部中间位置，根据实际图片可微调 */
+            top: 37%;
+            left: 70%;
+            transform: translateX(-50%);
+            width: 18%;
+            height: 10%;
+            z-index: 10;
+            cursor: pointer;
+            /* 半透明圆圈提示 */
+            border: 3px dashed rgba(255,255,255,0.7);
+            border-radius: 50%;
+            animation: pulse 1.8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { border-color: rgba(255,255,255,0.5); box-shadow: 0 0 8px rgba(255,255,255,0.2); }
+            50% { border-color: rgba(255,255,255,0.9); box-shadow: 0 0 18px rgba(255,255,255,0.5); }
+        }
+        #hint {
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            padding: 10px 20px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 20px;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <img id="img-girl" src="girl.jpg" alt="小女孩">
+        <img id="img-elephant" src="elephant_girl.png" alt="大象女孩">
+        <div id="nose-hitbox" title="点这里！"></div>
+    </div>
+    <div id="hint">👆 点击鼻子试试</div>
+
+    <script>
+        const noseHitbox = document.getElementById('nose-hitbox');
+        const imgGirl = document.getElementById('img-girl');
+        const imgElephant = document.getElementById('img-elephant');
+        const hint = document.getElementById('hint');
+
+        let isElephant = false;
+
+        noseHitbox.addEventListener('click', () => {
+            isElephant = !isElephant;
+            if (isElephant) {
+                imgGirl.style.opacity = '0';
+                imgElephant.style.opacity = '1';
+                hint.textContent = '🐘 大象鼻子长出来了！';
+            } else {
+                imgGirl.style.opacity = '1';
+                imgElephant.style.opacity = '0';
+                hint.textContent = '👆 点击鼻子试试';
+            }
+        });
+
+        // 移动端触摸事件
+        noseHitbox.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            noseHitbox.click();
+        });
+    </script>
+</body>
+</html>
